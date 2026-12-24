@@ -1,0 +1,246 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+// ENUMS 
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  NEW
+  PAID
+  DELIVERED
+  CANCELLED
+}
+
+// СПРАВОЧНИКИ 
+
+model LocalityType {
+  id   Int    @id @default(autoincrement())
+  name String
+
+  localities Locality[]
+
+}
+
+model Locality {
+  id           Int  @id @default(autoincrement())
+  name         String
+  localityTypeId Int
+
+  localityType LocalityType @relation(fields: [localityTypeId], references: [id], onDelete: Restrict)
+  streets      Street[]
+
+}
+
+model Street {
+  id         Int    @id @default(autoincrement())
+  name       String
+  localityId Int
+
+  locality Locality @relation(fields: [localityId], references: [id], onDelete: Restrict)
+  addresses Address[]
+
+}
+
+model Address {
+  id          Int     @id @default(autoincrement())
+  houseNumber String
+  apartment   String?
+  streetId    Int
+
+  street    Street     @relation(fields: [streetId], references: [id], onDelete: Restrict)
+  deliveries Delivery[]
+
+  @@unique([streetId, houseNumber, apartment])
+}
+
+model OrderType {
+  id   Int    @id @default(autoincrement())
+  name String
+
+  orders Order[]
+
+}
+
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String
+
+  products       Product[]
+  characteristics Characteristic[]
+
+}
+
+model Brand {
+  id   Int    @id @default(autoincrement())
+  name String
+
+  products Product[]
+
+}
+
+model Unit {
+  id        Int    @id @default(autoincrement())
+  name      String
+  shortName String @unique
+
+  characteristics Characteristic[]
+
+}
+
+// ПОЛЬЗОВАТЕЛИ
+
+model Client {
+  id        Int    @id @default(autoincrement())
+  lastName  String
+  firstName String
+  middleName String
+
+  account Account?
+  cart    Cart?
+  orders  Order[]
+}
+
+model Account {
+  id         Int    @id @default(autoincrement())
+  login      String @unique
+  password   String
+  role       Role   @default(USER)
+  phone      String
+  email      String?
+  clientId   Int    @unique
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Restrict)
+}
+
+model LoginAttempt {
+  id            Int       @id @default(autoincrement())
+  login         String    @unique
+  failedCount   Int       @default(0)
+  lastAttemptAt DateTime  @default(now())
+  blockedUntil  DateTime?
+}
+
+// ТОВАРЫ 
+
+model Product {
+  id          Int     @id @default(autoincrement())
+  name        String
+  shortName   String?
+  description String?
+  price       Decimal @db.Decimal(10, 2)
+  image       String?
+  categoryId  Int
+  brandId     Int
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand    Brand    @relation(fields: [brandId], references: [id], onDelete: Restrict)
+
+  values     CharacteristicValue[]
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+}
+
+model Characteristic {
+  id           Int    @id @default(autoincrement())
+  name         String
+  categoryId   Int
+  unitId       Int?
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  unit     Unit?    @relation(fields: [unitId], references: [id], onDelete: SetNull)
+
+  values CharacteristicValue[]
+
+  @@unique([categoryId, name])
+}
+
+model CharacteristicValue {
+  id               Int    @id @default(autoincrement())
+  value            String
+  productId        Int
+  characteristicId Int
+
+  product        Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  characteristic Characteristic @relation(fields: [characteristicId], references: [id], onDelete: Restrict)
+
+  @@unique([productId, characteristicId])
+}
+
+// КОРЗИНА 
+
+model Cart {
+  id       Int @id @default(autoincrement())
+  clientId Int @unique
+
+  client Client     @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  items  CartItem[]
+}
+
+model CartItem {
+  id        Int @id @default(autoincrement())
+  quantity  Int
+  cartId    Int
+  productId Int
+
+  cart    Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([cartId, productId])
+}
+
+// ЗАКАЗЫ 
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  createdAt    DateTime    @default(now())
+  status       OrderStatus @default(NEW)
+  orderTypeId  Int
+  clientId     Int
+
+  orderType OrderType @relation(fields: [orderTypeId], references: [id], onDelete: Restrict)
+  client    Client    @relation(fields: [clientId], references: [id], onDelete: Restrict)
+
+  items    OrderItem[]
+  delivery Delivery?
+
+}
+
+model OrderItem {
+  id           Int     @id @default(autoincrement())
+  quantity     Int
+  pricePerUnit Decimal @db.Decimal(10, 2)
+  orderId      Int
+  productId    Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, productId])
+}
+
+model Delivery {
+  id           Int      @id @default(autoincrement())
+  deliveryDate DateTime
+  orderId      Int      @unique
+  addressId    Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  address Address @relation(fields: [addressId], references: [id], onDelete: Restrict)
+}
