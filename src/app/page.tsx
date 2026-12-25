@@ -2,9 +2,9 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import { prisma } from "@/lib/prisma";
 
-export default async function Home() {
-  const count = await prisma.product.count();
+export default function Home() {
+
   return (
-    <div>Товаров в БД: {count}</div>
+    <div>Товаров в БД:</div>
   );
 }
