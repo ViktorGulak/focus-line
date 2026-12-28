@@ -1,0 +1,89 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  background-image: url("../../../../public/static/hero-bg.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; // параллакс
+  color: $color-text-inverse;
+  overflow: hidden;
+
+  @include respond($bp-tablet) {
+    min-height: 420px;
+    background-attachment: scroll; // на мобилке отключаем
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(43, 38, 32, 0.78) 0%,
+    rgba(43, 38, 32, 0.35) 60%,
+    rgba(43, 38, 32, 0.1) 100%
+  );
+}
+
+.inner {
+  @include container;
+  position: relative;
+  z-index: 1;
+  padding-top: $space-7;
+  padding-bottom: $space-7;
+  max-width: 640px;
+  margin-left: 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-primary-light;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: $space-3;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: $space-4;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: rgba(250, 247, 242, 0.85);
+  margin-bottom: $space-6;
+}
+
+.actions {
+  display: flex;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.primary,
+.secondary {
+  @include button-base;
+  padding: $space-3 $space-5;
+}
+
+.primary {
+  background: $color-primary;
+  color: $color-text-inverse;
+  &:hover { background: $color-primary-hover; }
+}
+
+.secondary {
+  background: transparent;
+  border: 2px, solid,  rgba(249, 248, 245, 0.5);
+  color: $color-text-inverse;
+  &:hover { border-color: $color-text-inverse; }
+}

@@ -1,0 +1,102 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.footer {
+  margin-top: auto;
+  background: $color-surface-alt;
+  border-top: 1px solid $color-border;
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: $space-7;
+  padding: $space-7 $container-padding;
+
+  @include respond($bp-tablet) {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: $space-7;
+  }
+
+  @include respond($bp-mobile) {
+    display:flex;
+    justify-content: space-around;
+  }
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  @include respond($bp-mobile ){
+    display: none;
+  }
+}
+
+.tagline {
+  max-width: 320px;
+  font-size: 0.9rem;
+  color: $color-text;
+  @include respond($bp-tablet ){
+    display: none;
+  }
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  font-size: 0.9rem;
+  color: $color-text;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  font-size: 0.9rem;
+
+  a {
+    color: $color-text;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+.bottom {
+  border-top: 1px solid $color-border;
+}
+
+.bottomInner {
+  @include container;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4 $container-padding;
+  font-size: 0.8rem;
+  color: $color-text;
+
+  @include respond($bp-mobile) {
+    flex-direction: column;
+    text-align: center;
+  }
+ 
+}

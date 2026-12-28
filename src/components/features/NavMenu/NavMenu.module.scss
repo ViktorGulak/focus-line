@@ -1,0 +1,46 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+
+  @include respond($bp-tablet) {
+    gap: $space-3;
+  }
+}
+
+.link {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: $color-text-muted;
+  padding: $space-1 0;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: $radius-sm;
+  }
+}
+
+.active {
+  color: $color-text;
+  font-weight: 600;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: $color-primary;
+    border-radius: $radius-full;
+  }
+}

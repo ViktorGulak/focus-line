@@ -1,0 +1,54 @@
+// Цвета
+$color-bg:            #faf7f2;
+$color-surface:       #ffffff;
+$color-surface-alt:   #ece6de;
+$color-border:        #e2d9cc;
+$color-border-strong: #cfc2b0;
+
+$color-text:          #2b2620;
+$color-text-muted:    #6f665c;
+$color-text-inverse:  #faf7f2;
+
+$color-primary:       #b5653a;
+$color-primary-light:       #f1854b;
+$color-primary-hover: #9c5530;
+$color-primary-active:#834625;
+$color-secondary:     #3d5a80;
+$color-success:       #4a7c59;
+$color-warning:       #c98a2b;
+$color-danger:        #b23b3b;
+
+// Шрифты (переменные задаются в layout через next/font)
+$font-heading: var(--font-heading), "Georgia", serif;
+$font-body:    var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+// Радиусы
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+$radius-full: 999px;
+
+// Отступы
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
+$space-8: 64px;
+
+// Тени
+$shadow-sm: 0 1px 2px rgba(43, 38, 32, 0.06);
+$shadow-md: 0 4px 12px rgba(43, 38, 32, 0.08);
+$shadow-lg: 0 12px 32px rgba(43, 38, 32, 0.12);
+
+// Брейкпоинты
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-laptop: 1024px;
+$bp-desktop: 1280px;
+
+// Контейнер
+$container-max: 1300px;
+$container-padding: 16px;

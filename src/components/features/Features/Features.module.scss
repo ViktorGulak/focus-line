@@ -1,0 +1,37 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.section {
+  background: $color-bg;
+  padding: $space-7 0;
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-5;
+
+  @include respond($bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include respond($bp-mobile) {
+    display: none;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: 1.1rem;
+}
+
+.text {
+  font-size: 0.9rem;
+  color: $color-text-muted;
+}

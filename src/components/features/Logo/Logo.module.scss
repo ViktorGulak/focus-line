@@ -1,0 +1,34 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: $color-text-inverse;
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.text {
+  font-family: $font-heading;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $color-text;
+
+  @include respond($bp-mobile) {
+    display: none;
+  }
+}

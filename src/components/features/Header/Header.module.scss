@@ -1,0 +1,67 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 247, 242, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $color-border;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  @include respond($bp-tablet) {
+    height: 12px;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+
+  @include respond($bp-tablet) {
+    gap: $space-1;
+  }
+}
+
+.authLink {
+  padding: $space-2 $space-3;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: $color-text;
+  border-radius: $radius-md;
+
+  &:hover {
+    color: $color-primary;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.authButton {
+  @include button-base;
+  background: $color-primary;
+  color: $color-text-inverse;
+  padding: $space-2 $space-4;
+
+  &:hover {
+    background: $color-primary-hover;
+  }
+
+  &:active {
+    background: $color-primary-active;
+  }
+
+  @include respond($bp-mobile) {
+    display: none; // на мобилке скроем текст, позже добавим бургер
+  }
+}
