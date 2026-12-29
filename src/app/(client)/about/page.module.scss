@@ -1,0 +1,234 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.page {
+  width: 100%;
+}
+
+// ── Hero ──
+.hero {
+  background: $color-surface-alt;
+  border-bottom: 1px solid $color-border;
+}
+
+.heroInner {
+  @include container;
+  padding: $space-8 16px;
+
+  @include respond($bp-mobile) {
+    text-align: center;
+  }
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: $color-primary;
+  margin-bottom: $space-3;
+  @include respond($bp-mobile) {
+    display: none;
+  }
+}
+
+.title {
+  @include heading(clamp(2.25rem, 5vw, 3.5rem));
+  margin-bottom: $space-4;
+}
+
+.lead {
+  max-width: 640px;
+  font-size: 1.1rem;
+  color: $color-text-muted;
+}
+
+// Секции
+.section {
+  padding: $space-8 0;
+}
+
+.inner {
+  @include container;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-7;
+
+  @include respond($bp-tablet) {
+    grid-template-columns: 1fr;
+    gap: $space-5;
+  }
+}
+
+.heading {
+  @include heading(1.6rem);
+  margin-bottom: $space-4;
+  @include respond($bp-mobile) {
+    text-align: center;
+  }
+}
+
+.text {
+  color: $color-text-muted;
+  line-height: 1.7;
+  margin-bottom: $space-3;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+  @include respond($bp-mobile) {
+    text-align: center;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-top: $space-4;
+  padding-left: $space-4;
+
+  li {
+    position: relative;
+    color: $color-text;
+    line-height: 1.5;
+    @include respond($bp-mobile) {
+        text-align: center;
+      }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -$space-4;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: $radius-full;
+      background: $color-primary;
+      @include respond($bp-mobile) {
+        display: none;
+      }
+    }
+  }
+}
+
+// Факты
+.factsSection {
+  background: $color-surface-alt;
+  border-top: 1px solid $color-border;
+  border-bottom: 1px solid $color-border;
+  padding: $space-7 0;
+  @include respond($bp-mobile) {
+    padding: $space-5 0;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-5;
+
+  @include respond($bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include respond($bp-mobile) {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   gap: $space-3;
+  }
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.factValue {
+  font-family: $font-heading;
+  font-size: 2rem;
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.factLabel {
+  font-size: 0.9rem;
+  color: $color-text-muted;
+}
+
+// Контакты
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-bottom: $space-4;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  a {
+    color: $color-text;
+    font-weight: 600;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+  @include respond($bp-mobile) {
+    text-align: center;
+  }
+}
+
+.contactLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $color-text-muted;
+}
+
+.link {
+  color: $color-primary;
+  font-weight: 600;
+
+  &:hover {
+    color: $color-primary-hover;
+  }
+}
+
+// Таблица
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  @include card;
+  overflow: hidden;
+
+  th,
+  td {
+    padding: $space-3 $space-4;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  thead th {
+    background: $color-surface-alt;
+    font-weight: 700;
+    color: $color-text;
+    border-bottom: 1px solid $color-border;
+  }
+
+  tbody tr + tr td {
+    border-top: 1px solid $color-border;
+  }
+
+  tbody td:last-child {
+    color: $color-text-muted;
+    white-space: nowrap;
+  }
+}

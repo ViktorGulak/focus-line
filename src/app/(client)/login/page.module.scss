@@ -1,0 +1,50 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.page {
+  position: relative;
+  min-height: calc(100vh - 72px); // под высоту Header, можно оставить
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-7 $container-padding;
+  background: $color-bg;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url("../../../../public/static/bg-login.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.9);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(43, 38, 32, 0.55),
+      rgba(43, 38, 32, 0.75)
+    );
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  padding: $space-6;
+
+  @include respond($bp-mobile) {
+    padding: $space-4;
+    border-radius: $radius-md;
+  }
+}

@@ -1,0 +1,46 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-1;
+  background: $color-surface-alt;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-1;
+}
+
+.trigger {
+  padding: $space-3 $space-4;
+  border-radius: $radius-sm;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: $color-text-muted;
+  background: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  &[data-state="active"] {
+    background: $color-surface;
+    color: $color-text;
+    box-shadow: $shadow-sm;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.content {
+  outline: none;
+}
