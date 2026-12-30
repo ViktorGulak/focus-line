@@ -1,0 +1,58 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex-wrap: wrap;
+  margin-bottom: $space-5;
+
+  @include respond($bp-mobile) {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 10px;
+  }
+  @include respond($bp-tablet) {
+    padding: 0 10px;
+  }
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1 1 280px;
+
+  input {
+    padding-left: 44px; // специфичность .searchWrap input = 0,1,1 > 0,1,0 у .input
+  }
+
+  @include respond($bp-mobile){
+    flex: 0;
+  }
+}
+
+.filterWraper{
+  display: flex;
+  gap: $space-3;
+  
+  @include respond($bp-mobile and $bp-tablet){
+    width: 100%;
+
+    > * {
+      flex: 1 1 0;
+      min-width: 0; // важно! чтобы flex-элементы могли сжиматься
+    }
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  left: $space-3;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $color-text-muted;
+  pointer-events: none;
+  z-index: 1;
+}
+
+

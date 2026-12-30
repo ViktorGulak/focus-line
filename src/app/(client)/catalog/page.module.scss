@@ -1,0 +1,40 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.page {
+  @include container;
+  padding: $space-7 0;
+}
+
+.header {
+  margin-bottom: $space-5;
+}
+
+.title {
+  @include heading(2.25rem);
+  margin-bottom: $space-2;
+  @include respond($bp-mobile and $bp-tablet) {
+    text-align: center;
+  }
+}
+
+.subtitle {
+  color: $color-text-muted;
+
+  @include respond($bp-mobile and $bp-tablet) {
+    text-align: center;
+  }
+}
+
+.count {
+  font-size: 0.9rem;
+  color: $color-text-muted;
+  margin-bottom: $space-4;
+}
+
+.empty {
+  padding: $space-7;
+  text-align: center;
+  color: $color-text-muted;
+  @include card;
+}

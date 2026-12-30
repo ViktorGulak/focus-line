@@ -1,4 +1,4 @@
-import { forwardRef, type InputHTMLAttributes } from "react";
+import { forwardRef, Ref, type InputHTMLAttributes } from "react";
 import styles from "./Input.module.scss";
 
 type InputProps = InputHTMLAttributes<HTMLInputElement> & {

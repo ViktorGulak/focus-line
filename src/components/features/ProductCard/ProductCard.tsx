@@ -7,7 +7,7 @@ type Props = { product: Product & { brand: Brand; category: Category } };
 export function ProductCard({ product }: Props) {
   return (
     <article className={styles.card}>
-      <Link href={`/product/${product.id}`} className={styles.imageWrap}>
+      <Link href={`/catalog/${product.id}`} className={styles.imageWrap}>
         {/* тут будет next/image, пока img для простоты */}
         <img
           src={product.image ?? "/uploads/placeholder.webp"}
@@ -18,7 +18,7 @@ export function ProductCard({ product }: Props) {
       <div className={styles.body}>
         <span className={styles.brand}>{product.brand.name}</span>
         <h3 className={styles.name}>
-          <Link href={`/product/${product.id}`}>{product.shortName ?? product.name}</Link>
+          <Link href={`/catalog/${product.id}`}>{product.shortName ?? product.name}</Link>
         </h3>
         <p className={styles.price}>{Number(product.price).toLocaleString("ru-RU")} ₽</p>
         <button type="button" className={styles.button}>В корзину</button>

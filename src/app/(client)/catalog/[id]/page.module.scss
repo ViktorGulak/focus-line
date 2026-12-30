@@ -1,0 +1,209 @@
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
+
+.page {
+  @include container;
+  padding: $space-7 0;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+  font-size: 0.85rem;
+  color: $color-text-muted;
+  margin-bottom: $space-5;
+
+  a {
+    color: $color-text-muted;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  span:last-child {
+    color: $color-text;
+    font-weight: 600;
+  }
+
+  @include respond($bp-mobile and $bp-tablet) {
+    margin-left: $space-3;
+  }
+  
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-7;
+  align-items: start;
+
+  @include respond($bp-tablet) {
+    grid-template-columns: 1fr;
+    gap: $space-5;
+  }
+}
+
+.gallery {
+  @include card;
+  overflow: hidden;
+  background: $color-surface-alt;
+  aspect-ratio: 4 / 3;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: $space-4;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  @include respond($bp-mobile and $bp-tablet) {
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.category {
+  color: $color-primary;
+  font-weight: 600;
+
+  &:hover {
+    color: $color-primary-hover;
+  }
+
+  @include respond($bp-mobile) {
+    text-align: center;
+  }
+}
+
+.brand {
+  color: $color-text-muted;
+}
+
+.title {
+  @include heading(clamp(1.75rem, 4vw, 2.5rem));
+}
+
+.shortName {
+  font-size: 1rem;
+  color: $color-text-muted;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: $color-text;
+}
+
+.buyRow {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  margin-top: $space-2;
+  flex-wrap: wrap;
+  @include respond($bp-mobile and $bp-tablet) {
+    flex-direction: column;
+  }
+}
+
+.price {
+  font-family: $font-heading;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.addButton {
+  @include button-base;
+  background: $color-primary;
+  color: $color-text-inverse;
+  padding: $space-3 $space-6;
+
+  &:hover {
+    background: $color-primary-hover;
+  }
+}
+
+.characteristics {
+  margin-top: $space-8;
+}
+
+.sectionTitle {
+  @include heading(1.6rem);
+  margin-bottom: $space-4;
+  @include respond($bp-mobile and $bp-tablet) {
+    margin-left: $space-3;
+  }
+}
+
+.tableWrap {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: $space-3 $space-4;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: $color-surface-alt;
+    font-weight: 700;
+    color: $color-text;
+    border-bottom: 1px solid $color-border;
+  }
+
+  tbody tr + tr td {
+    border-top: 1px solid $color-border;
+  }
+
+  tbody td:first-child {
+    color: $color-text-muted;
+  }
+
+  tbody td:nth-child(2) {
+    font-weight: 600;
+  }
+
+  tbody td:last-child {
+    color: $color-text-muted;
+    white-space: nowrap;
+  }
+
+  @include respond($bp-mobile) {
+    th,
+    td {
+      padding: $space-2 $space-3;
+      font-size: 0.85rem;
+    }
+  }
+}

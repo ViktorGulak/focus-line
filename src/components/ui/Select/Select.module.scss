@@ -1,0 +1,51 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    min-width: 200px;
+    padding: $space-3 $space-4;
+    border: 1px solid $color-border-strong;
+    border-radius: $radius-md;
+    background: $color-surface;
+    color: $color-text;
+    font-size: 0.95rem;
+    cursor: pointer;
+  
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+  
+  .chevron {
+    color: $color-text-muted;
+  }
+  
+  .content {
+    z-index: 60;
+    min-width: var(--radix-select-trigger-width);
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    box-shadow: $shadow-md;
+    overflow: hidden;
+  }
+  
+  .viewport {
+    padding: $space-1;
+  }
+  
+  .item {
+    padding: $space-2 $space-3;
+    border-radius: $radius-sm;
+    font-size: 0.95rem;
+    cursor: pointer;
+  
+    &[data-highlighted] {
+      background: $color-surface-alt;
+      color: $color-primary;
+    }
+  }
