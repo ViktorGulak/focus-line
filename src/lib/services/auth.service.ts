@@ -1,17 +1,19 @@
 import "server-only";
 import bcrypt from "bcryptjs";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/helpers/prisma";
 import { Role } from "@/generated/prisma/client";
-import { createSession, destroySession, type SessionPayload } from "@/lib/session";
+import { createSession, destroySession, type SessionPayload } from "@/lib/helpers/session";
 import type { LoginInput, RegisterInput } from "@/validators/auth";
+import { clearCaptchaCookie, verifyCaptchaCookie } from "../helpers/captcha";
 
 export type AuthResult =
   | { ok: true; session: SessionPayload }
-  | { ok: false; error: string; blockedUntil?: Date };
+  | { ok: false; error: string; blockedUntil?: Date; captchaRequired?: boolean; };
 
 const BLOCK_DELAYS = [5, 10, 15]; // секунды по количеству неудач
 
 export class AuthService {
+
   async register(input: RegisterInput): Promise<AuthResult> {
     const existing = await prisma.account.findUnique({
       where: { login: input.login },
@@ -59,76 +61,52 @@ export class AuthService {
   }
 
   async login(input: LoginInput): Promise<AuthResult> {
-    // Проверка блокировки по LoginAttempt
     const attempt = await prisma.loginAttempt.findUnique({
       where: { login: input.login },
     });
-
     const now = new Date();
+  
     if (attempt?.blockedUntil && attempt.blockedUntil > now) {
       return {
         ok: false,
-        error: `Слишком много попыток. Попробуйте позже.`,
+        error: "Слишком много попыток. Попробуйте позже.",
         blockedUntil: attempt.blockedUntil,
+        captchaRequired: true,
       };
     }
-
-    // Проверка аккаунта и пароля
+  
+    // Captcha требуется, если уже были неудачи
+    if (attempt && attempt.failedCount > 0) {
+      const captchaOk = input.captcha
+        ? await verifyCaptchaCookie(input.captcha)
+        : false;
+      if (!captchaOk) {
+        return this.registerFailedAttempt(input.login, attempt, "Неверная капча");
+      }
+    }
+  
     const account = await prisma.account.findUnique({
       where: { login: input.login },
       include: { client: true },
     });
-
     const passwordOk =
       account && (await bcrypt.compare(input.password, account.password));
-
+  
     if (!account || !passwordOk) {
-      const delayIndex = Math.min(
-        (attempt?.failedCount ?? 0),
-        BLOCK_DELAYS.length - 1
+      return this.registerFailedAttempt(
+        input.login,
+        attempt,
+        "Неверный логин или пароль"
       );
-      const delaySec = BLOCK_DELAYS[delayIndex];
-      const blockedUntil = new Date(now.getTime() + delaySec * 1000);
-      const failedCount = (attempt?.failedCount ?? 0) + 1;
-
-      await prisma.loginAttempt.upsert({
-        where: { login: input.login },
-        create: {
-          login: input.login,
-          failedCount,
-          lastAttemptAt: now,
-          blockedUntil,
-        },
-        update: {
-          failedCount,
-          lastAttemptAt: now,
-          blockedUntil,
-        },
-      });
-
-      return {
-        ok: false,
-        error: "Неверный логин или пароль",
-        blockedUntil,
-      };
     }
-
-    // Успех — сброс счётчика
+  
     await prisma.loginAttempt.upsert({
       where: { login: input.login },
-      create: {
-        login: input.login,
-        failedCount: 0,
-        lastAttemptAt: now,
-        blockedUntil: null,
-      },
-      update: {
-        failedCount: 0,
-        lastAttemptAt: now,
-        blockedUntil: null,
-      },
+      create: { login: input.login, failedCount: 0, lastAttemptAt: now, blockedUntil: null },
+      update: { failedCount: 0, lastAttemptAt: now, blockedUntil: null },
     });
-
+    await clearCaptchaCookie();
+  
     const session: SessionPayload = {
       accountId: account.id,
       clientId: account.clientId,
@@ -136,8 +114,27 @@ export class AuthService {
       login: account.login,
     };
     await createSession(session);
-
     return { ok: true, session };
+  }
+  
+  private async registerFailedAttempt(
+    login: string,
+    attempt: { failedCount: number } | null,
+    error: string
+  ): Promise<AuthResult> {
+    const now = new Date();
+    const delayIndex = Math.min(attempt?.failedCount ?? 0, BLOCK_DELAYS.length - 1);
+    const delaySec = BLOCK_DELAYS[delayIndex];
+    const blockedUntil = new Date(now.getTime() + delaySec * 1000);
+    const failedCount = (attempt?.failedCount ?? 0) + 1;
+  
+    await prisma.loginAttempt.upsert({
+      where: { login },
+      create: { login, failedCount, lastAttemptAt: now, blockedUntil },
+      update: { failedCount, lastAttemptAt: now, blockedUntil },
+    });
+  
+    return { ok: false, error, blockedUntil, captchaRequired: true };
   }
 
   async logout() {

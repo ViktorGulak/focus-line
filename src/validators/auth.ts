@@ -10,6 +10,7 @@ const passwordSchema = z
 export const loginSchema = z.object({
   login: z.string().min(3, "Логин слишком короткий").max(30),
   password: z.string().min(1, "Введите пароль"),
+  captcha: z.string().optional()
 });
 
 export const registerSchema = z

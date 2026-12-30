@@ -14,31 +14,43 @@ function toFieldErrors(err: ZodError): Record<string, string[]> {
     return out;
   }
 
-export type ActionState =
+  export type ActionState =
   | { ok: true }
-  | { ok: false; error?: string; fieldErrors?: Record<string, string[]> };
+  | {
+      ok: false;
+      error?: string;
+      fieldErrors?: Record<string, string[]>;
+      captchaRequired?: boolean;
+      blockedUntil?: string;
+    };
 
-export async function loginAction(
-  _prev: ActionState | null,
-  formData: FormData
-): Promise<ActionState> {
-  const raw = {
-    login: String(formData.get("login") ?? ""),
-    password: String(formData.get("password") ?? ""),
-  };
-
-  const parsed = loginSchema.safeParse(raw);
-  if (!parsed.success) {
-    return { ok: false, fieldErrors: toFieldErrors(parsed.error) };
-  }
-
-  const res = await authService.login(parsed.data);
-  if (!res.ok) {
-    return { ok: false, error: res.error };
-  }
-
-  redirect("/");
-}
+    export async function loginAction(
+      _prev: ActionState | null,
+      formData: FormData
+    ): Promise<ActionState> {
+      const raw = {
+        login: String(formData.get("login") ?? ""),
+        password: String(formData.get("password") ?? ""),
+        captcha: String(formData.get("captcha") ?? ""),
+      };
+    
+      const parsed = loginSchema.safeParse(raw);
+      if (!parsed.success) {
+        return { ok: false, fieldErrors: toFieldErrors(parsed.error) };
+      }
+    
+      const res = await authService.login(parsed.data);
+      if (!res.ok) {
+        return {
+          ok: false,
+          error: res.error,
+          captchaRequired: res.captchaRequired,
+          blockedUntil: res.blockedUntil?.toISOString(),
+        };
+      }
+    
+      redirect("/");
+    }
 
 export async function registerAction(
   _prev: ActionState | null,

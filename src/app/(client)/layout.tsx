@@ -1,6 +1,6 @@
 import { Header } from "@/components/features/Header/Header";
 import { Footer } from "@/components/features/Footer/Footer";
-import { getSession } from "@/lib/session";
+import { getSession } from "@/lib/helpers/session";
 
 export default async function ClientLayout({
   children,

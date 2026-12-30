@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/session";
+import { getSession } from "@/lib/helpers/session";
 
 export default async function OrdersPage() {
   const session = await getSession();

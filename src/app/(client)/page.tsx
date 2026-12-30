@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/helpers/prisma";
 import { Separator } from "radix-ui";
 import { Hero } from "@/components/features/Hero/Hero";
 import { CategoryGrid } from "@/components/features/CategoryGrid/CategoryGrid";

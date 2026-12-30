@@ -31,3 +31,23 @@
     cursor: not-allowed;
   }
 }
+
+.captcha {
+  display: flex;
+  gap: $space-3;
+  align-items: stretch;
+  &>div{
+    width: 100%;
+  }
+
+  @include respond($bp-mobile) {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.captchaImage {
+  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  background: $color-surface-alt;
+}

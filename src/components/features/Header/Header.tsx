@@ -9,7 +9,7 @@ import {
 import { Logo } from "../Logo/Logo";
 import { NavMenu } from "../NavMenu/NavMenu";
 import { logoutAction } from "@/actions/auth";
-import type { SessionPayload } from "@/lib/session";
+import type { SessionPayload } from "@/lib/helpers/session";
 import styles from "./Header.module.scss";
 
 type Props = { user: SessionPayload | null };
