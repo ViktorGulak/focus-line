@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Product, Brand, Category } from "@/generated/prisma/client";
 import styles from "./ProductCard.module.scss";
+import { AddToCartButton } from "../AddToCartButton/AddToCartButton";
 
 type Props = { product: Product & { brand: Brand; category: Category } };
 
@@ -21,7 +22,7 @@ export function ProductCard({ product }: Props) {
           <Link href={`/catalog/${product.id}`}>{product.shortName ?? product.name}</Link>
         </h3>
         <p className={styles.price}>{Number(product.price).toLocaleString("ru-RU")} ₽</p>
-        <button type="button" className={styles.button}>В корзину</button>
+        <AddToCartButton productId={product.id} className={styles.button}/>
       </div>
     </article>
   );

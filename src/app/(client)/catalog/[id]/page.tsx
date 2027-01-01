@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { productService } from "@/lib/services/product.service";
+import { AddToCartButton } from "@/components/features/AddToCartButton/AddToCartButton";
 import styles from "./page.module.scss";
 
 type Params = Promise<{ id: string }>;
@@ -73,6 +74,7 @@ export default async function ProductPage({ params }: { params: Params }) {
 
           <div className={styles.buyRow}>
             <span className={styles.price}>{price} ₽</span>
+            <AddToCartButton productId={product.id} className={styles.button}/>
             <button type="button" className={styles.addButton}>
               В корзину
             </button>

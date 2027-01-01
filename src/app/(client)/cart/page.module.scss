@@ -1,0 +1,33 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.page {
+  @include container;
+  padding: $space-7 0;
+}
+
+.title {
+  @include heading(2rem);
+  margin-bottom: $space-5;
+}
+
+.empty {
+  color: $color-text-muted;
+  font-size: 1.05rem;
+}
+
+.summary {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: $space-3;
+  margin-top: $space-5;
+  padding-top: $space-4;
+  border-top: 1px solid $color-border;
+  font-size: 1.1rem;
+
+  strong {
+    font-family: $font-heading;
+    font-size: 1.5rem;
+  }
+}

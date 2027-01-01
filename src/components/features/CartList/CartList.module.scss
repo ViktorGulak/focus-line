@@ -1,0 +1,154 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.item {
+  position: relative;
+  @include card;
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-4;
+  flex-wrap: wrap;
+
+  @include respond($bp-mobile) {
+    gap: $space-3;
+    padding: $space-3;
+    padding-right: 56px; // место под крестик
+  }
+}
+
+.pending {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.imageWrap {
+  flex-shrink: 0;
+  display: block;
+  width: 96px;
+  height: 96px;
+  background: $color-surface-alt;
+  border-radius: $radius-sm;
+  overflow: hidden;
+
+  @include respond($bp-tablet) {
+    width: 72px;
+    height: 72px;
+  }
+  @include respond($bp-mobile) {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-family: $font-heading;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: $color-text;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover { color: $color-primary; }
+}
+
+.brand {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $color-text-muted;
+}
+
+.unitPrice {
+  font-size: 0.85rem;
+  color: $color-text-muted;
+}
+
+.controls {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.qtyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  color: $color-text;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.qty {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.lineTotal {
+  flex-shrink: 0;
+  min-width: 110px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.remove {
+    position: absolute;
+    top: $space-1;
+    right: $space-1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-1;
+    border-radius: $radius-sm;
+    color: $color-text-muted;
+    background: $color-surface;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    z-index: 1;
+  
+    &:hover {
+      background: rgba(178, 59, 59, 0.1);
+      color: $color-danger;
+    }
+  }
+
+@include respond($bp-mobile) {
+    .info { flex: 1 1 calc(100% - 64px - #{$space-3}); }
+    .controls { order: 5; }
+    .lineTotal { order: 6; margin-left: auto; }
+}
